@@ -1,46 +1,62 @@
-<nav class="h-20 bg-white/80 backdrop-blur-md border-b border-white shadow-sm flex items-center justify-between px-8 lg:px-12 sticky top-0 z-50">
-  
+<nav
+  class="fixed top-0 left-0 w-full h-20 bg-white border-b border-gray-100 shadow-sm
+         flex items-center justify-between px-8 lg:px-12 z-[999]">
+
+
   <div class="flex items-center gap-3">
     <div class="bg-[#8B5E3C] p-2 rounded-2xl rotate-3 shadow-lg shadow-orange-100">
       <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 15.546c0 1.569-4.029 2.842-9 2.842s-9-1.273-9-2.842M3.502 10.94c.1-.03.204-.057.315-.081m15.696 0c.1.03.204.056.315.08M12 3.354l8.357 4.148c.851.422.851 1.636 0 2.058L12 13.708l-8.357-4.148c-.851-.422-.851-1.636 0-2.058L12 3.354z"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+          d="M21 15.546c0 1.569-4.029 2.842-9 2.842s-9-1.273-9-2.842M3.502 10.94c.1-.03.204-.057.315-.081m15.696 0c.1.03.204.056.315.08M12 3.354l8.357 4.148c.851.422.851 1.636 0 2.058L12 13.708l-8.357-4.148c-.851-.422-.851-1.636 0-2.058L12 3.354z">
+        </path>
       </svg>
     </div>
     <span class="text-3xl font-black tracking-tighter text-[#8B5E3C] italic">Mos Burger System</span>
-  </div>
+</div>
 
-  <div class="hidden md:flex flex-1 max-w-md mx-10">
-    <div class="relative w-full group">
-      <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-        <svg class="w-5 h-5 text-gray-400 group-focus-within:text-[#8B5E3C] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-      </div>
-      <input type="text" 
-             class="w-full bg-gray-50 border-none rounded-2xl py-3 pl-12 pr-4 text-sm focus:ring-2 focus:ring-[#8B5E3C]/20 transition-all placeholder:text-gray-400 font-medium shadow-inner" 
-             placeholder="Search for burgers, drinks or orders...">
-    </div>
-  </div>
+<main class="flex-1 overflow-y-auto no-scrollbar p-6 lg:p-10 pb-40 pt-24 w-full"></main>
 
-  <div class="flex items-center gap-6">
-    
+  <div class="flex items-center gap-4 lg:gap-6">
+
     <div class="hidden lg:flex flex-col text-right">
-      <span class="text-[10px] font-black text-[#8B5E3C] uppercase tracking-widest">{{ today | date:'EEEE' }}</span>
-      <span class="text-sm font-bold text-gray-800">{{ today | date:'MMM d, y' }}</span>
+      <span class="text-[10px] font-black text-[#8B5E3C] uppercase tracking-widest">
+        {{ today | date:'EEEE' }}
+      </span>
+      <span class="text-sm font-bold text-gray-800">
+        {{ today | date:'MMM d, y' }}
+      </span>
     </div>
 
     <button class="relative p-2.5 bg-white rounded-2xl shadow-sm border border-gray-100 hover:bg-gray-50 transition-colors">
-      <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+      <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
+        </path>
+      </svg>
       <span class="absolute top-2 right-2.5 w-2.5 h-2.5 bg-red-500 border-2 border-white rounded-full"></span>
     </button>
 
     <div class="flex items-center gap-3 bg-white pl-1.5 pr-4 py-1.5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer">
-      <img src="https://ui-avatars.com/api/?name=M+Chamod&background=8B5E3C&color=fff&bold=true" 
-           class="w-10 h-10 rounded-xl shadow-sm object-cover" alt="User profile">
-      <div class="flex flex-col leading-tight">
-        <span class="text-sm font-black text-gray-800">M. Chamod</span>
+      <img src="https://ui-avatars.com/api/?name=M+Chamod&background=8B5E3C&color=fff&bold=true"
+        class="w-10 h-10 rounded-xl shadow-sm object-cover" alt="User profile">
+      <div class="hidden md:flex flex-col leading-tight">
+        <span class="text-sm font-black text-gray-800 text-nowrap">M. Chamod</span>
         <span class="text-[10px] font-bold text-[#8B5E3C] uppercase">Cashier 01</span>
       </div>
-      <svg class="w-4 h-4 text-gray-400 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+      <svg class="w-4 h-4 text-gray-400 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
     </div>
 
+    <button (click)="toggleCart()"
+      class="relative p-3 bg-white rounded-2xl shadow-sm border border-gray-100 hover:scale-105 transition active:scale-95">
+      <svg class="w-6 h-6 text-[#8B5E3C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-width="2.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+      </svg>
+      <span *ngIf="cart.length > 0"
+        class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full border-2 border-white animate-bounce">
+        {{cart.length}}
+      </span>
+    </button>
   </div>
 </nav>

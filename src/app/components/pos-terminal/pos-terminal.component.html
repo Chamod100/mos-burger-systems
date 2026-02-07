@@ -1,121 +1,159 @@
-<div class="min-h-screen bg-[#F9F6F0] flex flex-col font-sans overflow-hidden">
-  
-  <nav class="h-20 bg-white/80 backdrop-blur-md px-10 flex items-center justify-between sticky top-0 z-40 border-b border-white">
-    <div class="text-3xl font-black text-[#8B5E3C] italic tracking-tighter">Pos System</div>
-    
-    <div class="flex bg-gray-100 p-1 rounded-2xl border border-white">
-      <button *ngFor="let cat of categories" (click)="filterByCategory(cat)"
-        [class]="selectedCategory === cat ? 'bg-[#8B5E3C] text-white shadow-lg' : 'text-gray-500 hover:bg-white'"
-        class="px-6 py-2 rounded-xl text-sm font-bold transition-all">
-        {{cat}}
-      </button>
-    </div>
+<div class="h-screen w-screen flex flex-col bg-[#F9F6F0] font-sans overflow-hidden">
 
-    <button (click)="toggleCart()" class="relative p-3 bg-white rounded-2xl shadow-sm border border-gray-100 hover:scale-105 transition active:scale-95">
-      <svg class="w-6 h-6 text-[#8B5E3C]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-      <span *ngIf="cart.length > 0" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full border-2 border-[#F9F6F0] animate-bounce">{{cart.length}}</span>
-    </button>
-  </nav>
+  <app-navbar
+    #nav
+    [cart]="cart"
+    (onToggleCart)="toggleCart()"
+    class="fixed top-0 left-0 w-full z-[999] h-24 bg-white shadow-sm block">
+  </app-navbar>
 
-  <div class="flex flex-1 overflow-hidden relative">
-    
-    <main class="flex-1 overflow-y-auto no-scrollbar p-10 pb-32">
-      <main class="flex-1 overflow-y-auto no-scrollbar p-6 lg:p-10">
+  <main class="flex-1 overflow-y-auto no-scrollbar pt-24 pb-40 w-full flex justify-center">
 
-  <section class="mb-16 bg-[#8B5E3C] p-10 lg:p-16 rounded-[4rem] flex flex-col lg:flex-row justify-between items-center text-white relative overflow-hidden shadow-2xl min-h-[400px]">
-    
-    <div class="z-10 text-center lg:text-left space-y-6">
-      <h1 class="text-5xl lg:text-7xl font-black uppercase tracking-tight leading-[1.1]">
-        Choose Your <br> 
-        <span class="text-orange-200">Favorite Meal</span>
-      </h1>
-      <p class="text-orange-100 opacity-80 max-w-md text-lg font-medium">
-        Satisfy your cravings with our wide variety of premium burgers, pasta, and drinks.
-      </p>
-      <button class="px-10 py-4 bg-white text-[#8B5E3C] rounded-2xl font-black tracking-widest hover:bg-orange-100 transition-all shadow-xl uppercase text-sm">
-        Explore Now
-      </button>
-    </div>
+    <div class="w-full max-w-[1400px] px-6 lg:px-10 mt-2 flex flex-col items-center">
 
-    <div class="relative z-10 mt-10 lg:mt-0">
-      <img src="https://pngimg.com/d/burger_sandwich_PNG4135.png" 
-           class="w-64 lg:w-96 drop-shadow-[0_35px_35px_rgba(0,0,0,0.4)] animate-bounce-slow">
-    </div>
+      <section
+        class="mb-16 bg-[#8B5E3C] p-16 lg:p-24 rounded-[4rem]
+               flex flex-col lg:flex-row justify-between items-center
+               text-white relative overflow-hidden shadow-2xl
+               min-h-[600px] w-full border-b-8 border-orange-200/20">
 
-    <div class="absolute -bottom-20 -right-10 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
-    <div class="absolute -top-20 -left-10 w-64 h-64 bg-black/5 rounded-full blur-2xl"></div>
-  </section>
+        <div class="z-10 text-center lg:text-left space-y-10 lg:max-w-2xl">
+          <h1 class="text-6xl lg:text-8xl font-black uppercase tracking-tight leading-[1.1]">
+            Choose Your <br>
+            <span class="text-orange-200">Favorite Meal</span>
+          </h1>
 
-  </main>
+          <p class="text-orange-100 opacity-90 max-w-lg text-2xl font-medium leading-relaxed">
+            Satisfy your cravings with our wide variety of premium food and drinks, 
+            prepared fresh just for you.
+          </p>
+        </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-10 gap-y-28 mt-20">
-        <div *ngFor="let item of filteredItems" 
-             class="bg-white/60 backdrop-blur-md rounded-[3rem] p-6 border border-white hover:bg-white hover:shadow-2xl transition-all group pt-20 relative flex flex-col items-center">
-          
-          <div class="absolute -top-20 w-44 h-44">
-             <img [src]="item.image" class="w-full h-full object-contain drop-shadow-[0_25px_25px_rgba(0,0,0,0.15)] group-hover:scale-110 transition-transform duration-500">
+        <div class="relative z-10 mt-12 lg:mt-0">
+          <img
+            src="https://pngimg.com/d/burger_sandwich_PNG4135.png"
+            class="w-80 lg:w-[500px] drop-shadow-[0_50px_50px_rgba(0,0,0,0.5)]
+                   animate-bounce-slow transition-transform duration-700 hover:scale-105">
+        </div>
+
+        <div class="absolute -bottom-20 -right-10 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
+        <div class="absolute -top-20 -left-10 w-64 h-64 bg-black/5 rounded-full blur-2xl"></div>
+      </section>
+
+      <div
+        class="mb-16 flex flex-col md:flex-row items-center justify-between gap-6
+               bg-white/60 p-7 rounded-[2.5rem] border border-white
+               shadow-sm backdrop-blur-md w-full">
+
+        <div class="relative w-full md:w-96 group">
+          <input
+            type="text"
+            [(ngModel)]="searchTerm"
+            (input)="onSearchChange()"
+            class="w-full bg-white border-none rounded-2xl py-4.5 pl-12 pr-4
+                   text-sm font-bold shadow-sm focus:ring-2 focus:ring-[#8B5E3C]/20 transition-all"
+            placeholder="Search for your favorite meal...">
+
+          <div class="absolute inset-y-0 left-4 flex items-center text-[#8B5E3C]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-width="3" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="flex bg-gray-200/50 p-1.5 rounded-2xl border border-gray-100 overflow-x-auto no-scrollbar">
+          <button
+            *ngFor="let cat of categories"
+            (click)="filterByCategory(cat)"
+            [class]="selectedCategory === cat
+              ? 'bg-[#8B5E3C] text-white shadow-lg scale-105'
+              : 'text-gray-500 hover:bg-white'"
+            class="px-7 py-3 rounded-xl text-xs font-black transition-all uppercase whitespace-nowrap tracking-widest">
+            {{ cat }}
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-10 gap-y-44 pt-10 w-full justify-items-center">
+        <div
+          *ngFor="let item of filteredItems"
+          class="bg-white/80 backdrop-blur-md rounded-[3.5rem] p-8
+                 border border-white hover:bg-white hover:shadow-2xl
+                 transition-all group pt-36 relative flex flex-col
+                 items-center min-h-[460px] w-full max-w-[320px]">
+
+          <div class="absolute -top-28 w-56 h-56 flex justify-center">
+            <img
+              [src]="item.image"
+              class="w-full h-full object-contain
+                     drop-shadow-[0_25px_25px_rgba(0,0,0,0.2)]
+                     group-hover:scale-110 transition-transform duration-500">
           </div>
 
-          <div class="text-center w-full">
-            <h3 class="font-extrabold text-xl text-gray-800 mb-2">{{item.name}}</h3>
-            <div class="flex justify-center items-center gap-3 mb-6 bg-gray-50/50 py-2 rounded-2xl">
-               <span class="text-orange-400 font-black">★ {{item.rating}}</span>
-               <span class="text-gray-300">|</span>
-               <span class="text-[#8B5E3C] font-black text-lg">Rs. {{item.price}}</span>
+          <div class="text-center w-full flex-1 flex flex-col justify-between">
+            <h3 class="font-black text-2xl text-gray-800 mb-2 leading-tight min-h-[60px] flex items-center justify-center">
+              {{ item.name }}
+            </h3>
+
+            <div class="flex justify-center items-center gap-4 py-3 bg-gray-50/50 rounded-2xl mb-8">
+              <span class="text-orange-500 font-black">★ {{ item.rating }}</span>
+              <span class="text-[#8B5E3C] font-black text-xl">Rs. {{ item.price }}</span>
             </div>
-            <button (click)="addToCart(item)" class="w-full py-4 bg-[#8B5E3C] text-white rounded-[1.5rem] font-black tracking-widest text-xs hover:bg-orange-950 transition-all shadow-lg shadow-orange-100 uppercase">
+
+            <button
+              (click)="nav.addToCart(item)"
+              class="w-full py-5 bg-[#8B5E3C] text-white rounded-[2.2rem] font-black tracking-widest text-xs hover:bg-orange-950 transition-all uppercase shadow-lg shadow-orange-100">
               ADD TO BILL
             </button>
           </div>
         </div>
       </div>
-    </main>
 
-    <div [class]="isCartOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full'"
-         class="fixed top-0 right-0 h-screen w-96 bg-white z-[100] transition-transform duration-500 border-l border-gray-100 flex flex-col">
-      
-      <div class="p-8 border-b border-gray-50 flex justify-between items-center">
-        <div>
-          <h2 class="text-2xl font-black text-gray-800 leading-none">Your Order</h2>
-          <span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Table 04 • Cashier Jabel</span>
-        </div>
-        <button (click)="toggleCart()" class="text-gray-300 hover:text-red-500 transition">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg>
-        </button>
+    </div>
+  </main>
+
+  <div
+    [class]="isCartOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full'"
+    class="fixed top-0 right-0 h-screen w-96 bg-white z-[1000] transition-transform duration-500 border-l border-gray-100 flex flex-col">
+    <div class="p-8 border-b flex justify-between items-center bg-gray-50/50">
+      <h2 class="text-2xl font-black text-gray-800">Your Order</h2>
+      <button (click)="toggleCart()" class="hover:rotate-90 transition-transform">
+        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    
+    <div class="flex-1 overflow-y-auto no-scrollbar p-6 space-y-6">
+      <div *ngIf="cart.length === 0" class="h-full flex flex-col items-center justify-center opacity-30 italic">
+        <p>Your bill is empty</p>
       </div>
-
-      <div class="flex-1 overflow-y-auto no-scrollbar p-6 space-y-6">
-        <div *ngIf="cart.length === 0" class="flex flex-col items-center justify-center h-full opacity-20 italic">
-          <p>Your bill is empty</p>
-        </div>
-
-        <div *ngFor="let c of cart; let i = index" class="flex items-center justify-between animate-slide-in">
-          <div class="flex items-center gap-4">
-            <img [src]="c.image" class="w-12 h-12 object-contain">
-            <div>
-              <p class="font-black text-gray-800 text-sm leading-tight">{{c.name}}</p>
-              <p class="text-[#8B5E3C] font-black text-xs mt-1">Rs. {{c.price * c.qty | number}}</p>
-            </div>
-          </div>
-          <div class="flex items-center bg-gray-50 rounded-lg p-1">
-             <button (click)="removeFromCart(i)" class="w-7 h-7 flex items-center justify-center font-bold text-red-500">-</button>
-             <span class="px-2 text-xs font-black">{{c.qty}}</span>
-             <button (click)="addToCart(c)" class="w-7 h-7 flex items-center justify-center font-bold text-green-600">+</button>
+      <div *ngFor="let c of cart; let i = index" class="flex items-center justify-between animate-fade-in">
+        <div class="flex items-center gap-4">
+          <img [src]="c.image" class="w-14 h-14 object-contain">
+          <div>
+            <p class="font-black text-sm text-gray-800">{{ c.name }}</p>
+            <p class="text-[#8B5E3C] font-black text-xs">Rs. {{ c.price * c.qty | number }}</p>
           </div>
         </div>
-      </div>
-
-      <div class="p-8 bg-gray-50/50 rounded-t-[3.5rem] border-t border-white shadow-inner">
-        <div class="flex justify-between items-end mb-6">
-          <span class="font-black text-gray-400 uppercase text-[10px] tracking-widest">Grand Total</span>
-          <span class="text-3xl font-black text-[#8B5E3C]">Rs. {{total | number}}</span>
+        <div class="flex items-center bg-gray-100 rounded-xl p-1.5">
+          <button (click)="nav.removeFromCart(i)" class="px-2.5 text-red-500 font-bold hover:bg-white rounded-lg transition-colors">-</button>
+          <span class="px-3 text-xs font-black">{{ c.qty }}</span>
+          <button (click)="nav.addToCart(c)" class="px-2.5 text-green-600 font-bold hover:bg-white rounded-lg transition-colors">+</button>
         </div>
-        <button class="w-full py-5 bg-[#8B5E3C] text-white rounded-2xl font-black text-lg shadow-xl shadow-orange-100 hover:bg-orange-950 active:scale-95 transition">
-          PLACE ORDER
-        </button>
       </div>
     </div>
 
-    <div *ngIf="isCartOpen" (click)="toggleCart()" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-[90]"></div>
+    <div class="p-8 bg-gray-50 border-t border-gray-100">
+      <div class="flex justify-between items-end mb-8">
+        <span class="text-gray-400 font-bold uppercase text-[10px] tracking-[0.2em]">Grand Total</span>
+        <span class="text-4xl font-black text-[#8B5E3C]">Rs. {{ nav.total | number }}</span>
+      </div>
+      <button class="w-full py-5 bg-[#8B5E3C] text-white rounded-[2rem] font-black text-lg shadow-xl shadow-orange-100 hover:bg-orange-950 active:scale-95 transition-all uppercase tracking-widest">
+        PLACE ORDER
+      </button>
+    </div>
   </div>
+
+  <div *ngIf="isCartOpen" (click)="toggleCart()" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-[990]"></div>
 </div>

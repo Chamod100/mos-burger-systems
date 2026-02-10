@@ -1,7 +1,4 @@
-<nav
-  class="fixed top-0 left-0 w-full h-20 bg-white border-b border-gray-100 shadow-sm
-         flex items-center justify-between px-8 lg:px-12 z-[999]">
-
+<nav class="fixed top-0 left-0 w-full h-20 bg-white flex items-center justify-between px-8 lg:px-12 z-[999]">
 
   <div class="flex items-center gap-3">
     <div class="bg-[#8B5E3C] p-2 rounded-2xl rotate-3 shadow-lg shadow-orange-100">
@@ -12,49 +9,60 @@
       </svg>
     </div>
     <span class="text-3xl font-black tracking-tighter text-[#8B5E3C] italic">Mos Burger System</span>
-</div>
-
-<main class="flex-1 overflow-y-auto no-scrollbar p-6 lg:p-10 pb-40 pt-24 w-full"></main>
+  </div>
 
   <div class="flex items-center gap-4 lg:gap-6">
-
     <div class="hidden lg:flex flex-col text-right">
-      <span class="text-[10px] font-black text-[#8B5E3C] uppercase tracking-widest">
-        {{ today | date:'EEEE' }}
-      </span>
-      <span class="text-sm font-bold text-gray-800">
-        {{ today | date:'MMM d, y' }}
-      </span>
+      <span class="text-[10px] font-black text-[#8B5E3C] uppercase tracking-widest">{{ today | date:'EEEE' }}</span>
+      <span class="text-sm font-bold text-gray-800">{{ today | date:'MMM d, y' }}</span>
     </div>
 
-    <button class="relative p-2.5 bg-white rounded-2xl shadow-sm border border-gray-100 hover:bg-gray-50 transition-colors">
-      <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-          d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
-        </path>
-      </svg>
-      <span class="absolute top-2 right-2.5 w-2.5 h-2.5 bg-red-500 border-2 border-white rounded-full"></span>
-    </button>
+    <div class="relative">
+      <button (click)="toggleNotifications()" class="relative p-2.5 bg-white rounded-2xl border border-gray-100 hover:bg-gray-50 transition-colors">
+        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+        </svg>
+        <span class="absolute top-2 right-2.5 w-2.5 h-2.5 bg-red-500 border-2 border-white rounded-full"></span>
+      </button>
 
-    <div class="flex items-center gap-3 bg-white pl-1.5 pr-4 py-1.5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer">
-      <img src="https://ui-avatars.com/api/?name=M+Chamod&background=8B5E3C&color=fff&bold=true"
-        class="w-10 h-10 rounded-xl shadow-sm object-cover" alt="User profile">
-      <div class="hidden md:flex flex-col leading-tight">
-        <span class="text-sm font-black text-gray-800 text-nowrap">M. Chamod</span>
-        <span class="text-[10px] font-bold text-[#8B5E3C] uppercase">Cashier 01</span>
+      <div *ngIf="isNotificationsOpen" class="absolute right-0 mt-4 w-80 bg-white rounded-3xl shadow-2xl border border-gray-100 p-4 z-[1000] animate-fade-in">
+        <h3 class="font-black text-gray-800 mb-4 px-2">Notifications</h3>
+        <div class="space-y-3">
+          <div class="p-3 bg-orange-50 rounded-2xl text-xs font-bold text-[#8B5E3C]">New order #4521 received!</div>
+          <div class="p-3 bg-gray-50 rounded-2xl text-xs text-gray-600">Inventory update: Beef patties low.</div>
+        </div>
       </div>
-      <svg class="w-4 h-4 text-gray-400 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-      </svg>
     </div>
 
-    <button (click)="toggleCart()"
-      class="relative p-3 bg-white rounded-2xl shadow-sm border border-gray-100 hover:scale-105 transition active:scale-95">
+    <div class="relative">
+      <div (click)="toggleProfile()" class="flex items-center gap-3 bg-white pl-1.5 pr-4 py-1.5 rounded-2xl border border-gray-100 hover:shadow-md transition-shadow cursor-pointer">
+        <img src="https://ui-avatars.com/api/?name=M+Chamod&background=8B5E3C&color=fff&bold=true" class="w-10 h-10 rounded-xl shadow-sm object-cover" alt="User profile">
+        <div class="hidden md:flex flex-col leading-tight">
+          <span class="text-sm font-black text-gray-800">M. Chamod</span>
+          <span class="text-[10px] font-bold text-[#8B5E3C] uppercase">Cashier 01</span>
+        </div>
+        <svg class="w-4 h-4 text-gray-400 ml-1 transition-transform" [class.rotate-180]="isProfileOpen" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+        </svg>
+      </div>
+
+      <div *ngIf="isProfileOpen" class="absolute right-0 mt-4 w-56 bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden z-[1000] animate-fade-in">
+        <button class="w-full px-6 py-4 text-left text-sm font-bold text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-3">
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+          Profile Settings
+        </button>
+        <button class="w-full px-6 py-4 text-left text-sm font-bold text-red-500 hover:bg-red-50 transition-colors flex items-center gap-3 border-t">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <button (click)="toggleCart()" class="relative p-3 bg-white rounded-2xl border border-gray-100 hover:scale-105 transition active:scale-95">
       <svg class="w-6 h-6 text-[#8B5E3C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-width="2.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
       </svg>
-      <span *ngIf="cart.length > 0"
-        class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full border-2 border-white animate-bounce">
+      <span *ngIf="cart.length > 0" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full border-2 border-white animate-bounce">
         {{cart.length}}
       </span>
     </button>

@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { NavbarComponent } from '../navbar/navbar.component'; // Navbar එක import කරන්න
+import { NavbarComponent } from '../navbar/navbar.component';
 
 @Component({
   selector: 'app-pos-terminal',
   standalone: true,
-  imports: [CommonModule, FormsModule, NavbarComponent], // NavbarComponent එක මෙතනට දාන්න
+  imports: [CommonModule, FormsModule, NavbarComponent],
   templateUrl: './pos-terminal.component.html'
 })
 export class PosTerminalComponent {

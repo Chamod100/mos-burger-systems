@@ -23,7 +23,7 @@ export class PosTerminalComponent {
     { id: 'B03', name: 'Mushroom Veg', price: 750, category: 'Burgers', rating: '4.5', image: 'https://pngimg.com/d/burger_sandwich_PNG4133.png' },
     { id: 'B04', name: 'Double Cheese', price: 1200, category: 'Burgers', rating: '5.0', image: 'https://pngimg.com/d/burger_sandwich_PNG4125.png' },
     { id: 'B05', name: 'Crispy Fish', price: 890, category: 'Burgers', rating: '4.6', image: 'https://pngimg.com/d/burger_sandwich_PNG4121.png' },
-    { id: 'B06', name: 'Tower Burger', price: 1450, category: 'Burgers', rating: '4.9', image: 'https://pngimg.com/d/burger_sandwich_PNG4131.png' },
+    { id: 'B06', name: 'Mutton Burger', price: 1450, category: 'Burgers', rating: '4.7', image: 'https://burgerrecipes.sfo3.digitaloceanspaces.com/wp-content/uploads/2025/07/02122141/Homemade-KFC-Style-Tower-Burger2.png' },
     { id: 'B07', name: 'BBQ Beef Bacon', price: 1350, category: 'Burgers', rating: '4.8', image: 'https://pngimg.com/d/burger_sandwich_PNG4145.png' },
     { id: 'B08', name: 'Hawaiian Chicken', price: 980, category: 'Burgers', rating: '4.4', image: 'https://pngimg.com/d/burger_sandwich_PNG4152.png' },
     { id: 'B09', name: 'Paneer Tikka', price: 820, category: 'Burgers', rating: '4.3', image: 'https://pngimg.com/d/burger_sandwich_PNG4161.png' },

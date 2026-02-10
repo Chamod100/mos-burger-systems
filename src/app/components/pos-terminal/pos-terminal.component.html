@@ -1,9 +1,6 @@
 <div class="h-screen w-screen flex flex-col bg-[#F9F6F0] font-sans overflow-hidden">
 
-  <app-navbar
-    #nav
-    [cart]="cart"
-    (onToggleCart)="toggleCart()"
+  <app-navbar #nav [cart]="cart" (onToggleCart)="toggleCart()"
     class="fixed top-0 left-0 w-full z-[999] h-24 bg-white shadow-sm block">
   </app-navbar>
 
@@ -11,28 +8,29 @@
 
     <div class="w-full max-w-[1400px] px-6 lg:px-10 mt-2 flex flex-col items-center">
 
-      <section
-        class="mb-16 bg-[#8B5E3C] p-16 lg:p-24 rounded-[4rem]
+      <section class="mb-16 bg-[#8B5E3C] p-16 lg:p-24 rounded-[4rem]
                flex flex-col lg:flex-row justify-between items-center
                text-white relative overflow-hidden shadow-2xl
                min-h-[600px] w-full border-b-8 border-orange-200/20">
 
-        <div class="z-10 text-center lg:text-left space-y-10 lg:max-w-2xl">
-          <h1 class="text-6xl lg:text-8xl font-black uppercase tracking-tight leading-[1.1]">
+        <div class="z-10 text-center lg:text-left space-y-6">
+          <h1 class="text-5xl lg:text-7xl font-black uppercase tracking-tight leading-[1.1]">
             Choose Your <br>
             <span class="text-orange-200">Favorite Meal</span>
           </h1>
-
-          <p class="text-orange-100 opacity-90 max-w-lg text-2xl font-medium leading-relaxed">
-            Satisfy your cravings with our wide variety of premium food and drinks, 
-            prepared fresh just for you.
+          <p class="text-orange-100 opacity-80 max-w-md text-lg font-medium leading-relaxed">
+            Satisfy your cravings with our wide variety of premium food and drinks.
           </p>
+          
+          <button
+            (click)="menuSection.scrollIntoView({ behavior: 'smooth' })"
+            class="px-10 py-4 bg-white text-[#8B5E3C] rounded-2xl font-black tracking-widest hover:bg-orange-100 transition-all shadow-xl uppercase text-sm active:scale-95">
+            Explore Now
+          </button>
         </div>
 
         <div class="relative z-10 mt-12 lg:mt-0">
-          <img
-            src="https://pngimg.com/d/burger_sandwich_PNG4135.png"
-            class="w-80 lg:w-[500px] drop-shadow-[0_50px_50px_rgba(0,0,0,0.5)]
+          <img src="https://pngimg.com/d/burger_sandwich_PNG4135.png" class="w-80 lg:w-[500px] drop-shadow-[0_50px_50px_rgba(0,0,0,0.5)]
                    animate-bounce-slow transition-transform duration-700 hover:scale-105">
         </div>
 
@@ -40,17 +38,13 @@
         <div class="absolute -top-20 -left-10 w-64 h-64 bg-black/5 rounded-full blur-2xl"></div>
       </section>
 
-      <div
+      <div #menuSection
         class="mb-16 flex flex-col md:flex-row items-center justify-between gap-6
                bg-white/60 p-7 rounded-[2.5rem] border border-white
                shadow-sm backdrop-blur-md w-full">
 
         <div class="relative w-full md:w-96 group">
-          <input
-            type="text"
-            [(ngModel)]="searchTerm"
-            (input)="onSearchChange()"
-            class="w-full bg-white border-none rounded-2xl py-4.5 pl-12 pr-4
+          <input type="text" [(ngModel)]="searchTerm" (input)="onSearchChange()" class="w-full bg-white border-none rounded-2xl py-4.5 pl-12 pr-4
                    text-sm font-bold shadow-sm focus:ring-2 focus:ring-[#8B5E3C]/20 transition-all"
             placeholder="Search for your favorite meal...">
 
@@ -62,10 +56,7 @@
         </div>
 
         <div class="flex bg-gray-200/50 p-1.5 rounded-2xl border border-gray-100 overflow-x-auto no-scrollbar">
-          <button
-            *ngFor="let cat of categories"
-            (click)="filterByCategory(cat)"
-            [class]="selectedCategory === cat
+          <button *ngFor="let cat of categories" (click)="filterByCategory(cat)" [class]="selectedCategory === cat
               ? 'bg-[#8B5E3C] text-white shadow-lg scale-105'
               : 'text-gray-500 hover:bg-white'"
             class="px-7 py-3 rounded-xl text-xs font-black transition-all uppercase whitespace-nowrap tracking-widest">
@@ -75,17 +66,13 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-10 gap-y-44 pt-10 w-full justify-items-center">
-        <div
-          *ngFor="let item of filteredItems"
-          class="bg-white/80 backdrop-blur-md rounded-[3.5rem] p-8
+        <div *ngFor="let item of filteredItems" class="bg-white/80 backdrop-blur-md rounded-[3.5rem] p-8
                  border border-white hover:bg-white hover:shadow-2xl
                  transition-all group pt-36 relative flex flex-col
                  items-center min-h-[460px] w-full max-w-[320px]">
 
           <div class="absolute -top-28 w-56 h-56 flex justify-center">
-            <img
-              [src]="item.image"
-              class="w-full h-full object-contain
+            <img [src]="item.image" class="w-full h-full object-contain
                      drop-shadow-[0_25px_25px_rgba(0,0,0,0.2)]
                      group-hover:scale-110 transition-transform duration-500">
           </div>
@@ -100,20 +87,13 @@
               <span class="text-[#8B5E3C] font-black text-xl">Rs. {{ item.price }}</span>
             </div>
 
-            <button
-              (click)="nav.addToCart(item)"
+            <button (click)="nav.addToCart(item)"
               class="w-full py-5 bg-[#8B5E3C] text-white rounded-[2.2rem] font-black tracking-widest text-xs hover:bg-orange-950 transition-all uppercase shadow-lg shadow-orange-100">
               ADD TO BILL
             </button>
           </div>
         </div>
-      </div>
-
-    </div>
-  </main>
-
-  <div
-    [class]="isCartOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full'"
+      </div> </div> </main> <div [class]="isCartOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full'"
     class="fixed top-0 right-0 h-screen w-96 bg-white z-[1000] transition-transform duration-500 border-l border-gray-100 flex flex-col">
     <div class="p-8 border-b flex justify-between items-center bg-gray-50/50">
       <h2 class="text-2xl font-black text-gray-800">Your Order</h2>
@@ -123,7 +103,7 @@
         </svg>
       </button>
     </div>
-    
+
     <div class="flex-1 overflow-y-auto no-scrollbar p-6 space-y-6">
       <div *ngIf="cart.length === 0" class="h-full flex flex-col items-center justify-center opacity-30 italic">
         <p>Your bill is empty</p>
@@ -156,4 +136,5 @@
   </div>
 
   <div *ngIf="isCartOpen" (click)="toggleCart()" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-[990]"></div>
-</div>
+
+</div> 

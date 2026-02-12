@@ -25,10 +25,6 @@ export class PosTerminalComponent implements OnInit {
   cart: any[] = [];
   total: number = 0;
 
-  // Notification සඳහා අලුතින් එකතු කළ variables
-  notifications: any[] = []; 
-  unreadCount: number = 0;
-
   options: AnimationOptions = {
     path: 'https://assets9.lottiefiles.com/packages/lf20_pqnfmone.json',
   };
@@ -84,26 +80,9 @@ export class PosTerminalComponent implements OnInit {
     this.total = this.cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
   }
 
-  // Notification එකතු කරන function එක
-  addNotification(message: string, type: string = 'order') {
-    const newNotification = {
-      id: Date.now(),
-      message: message,
-      time: new Date(),
-      type: type,
-      isRead: false
-    };
-    this.notifications.unshift(newNotification); // අලුත්ම එක උඩට දාන්න
-    this.unreadCount++;
-  }
-
   placeOrder() {
     if (this.cart.length > 0) {
       this.isOrderSuccess = true;
-
-      // Order එක සාර්ථක වූ පසු Notification එකක් යැවීම
-      const orderId = Math.floor(1000 + Math.random() * 9000);
-      this.addNotification(`New Order #${orderId} received (Total: Rs. ${this.total})`);
 
       setTimeout(() => {
         this.isOrderSuccess = false;

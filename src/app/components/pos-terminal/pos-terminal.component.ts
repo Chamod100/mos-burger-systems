@@ -25,25 +25,22 @@ export class PosTerminalComponent implements OnInit {
   cart: any[] = [];
   total: number = 0;
 
+  notifications: any[] = [];
+  unreadCount: number = 0;
+
   options: AnimationOptions = {
     path: 'https://assets9.lottiefiles.com/packages/lf20_pqnfmone.json',
   };
 
-  constructor(private itemService: ItemService) {}
+  constructor(private itemService: ItemService) { }
 
   ngOnInit() {
     this.allItems = this.itemService.getAllItems();
     this.applyFilters();
   }
 
-  onSearchChange() {
-    this.applyFilters();
-  }
-
-  filterByCategory(cat: string) {
-    this.selectedCategory = cat;
-    this.applyFilters();
-  }
+  onSearchChange() { this.applyFilters(); }
+  filterByCategory(cat: string) { this.selectedCategory = cat; this.applyFilters(); }
 
   applyFilters() {
     this.filteredItems = this.allItems.filter(item => {
@@ -53,26 +50,18 @@ export class PosTerminalComponent implements OnInit {
     });
   }
 
-  toggleCart() {
-    this.isCartOpen = !this.isCartOpen;
-  }
+  toggleCart() { this.isCartOpen = !this.isCartOpen; }
 
   addToCart(item: any) {
     const existing = this.cart.find(i => i.id === item.id);
-    if (existing) {
-      existing.qty++;
-    } else {
-      this.cart.push({ ...item, qty: 1 });
-    }
+    if (existing) { existing.qty++; }
+    else { this.cart.push({ ...item, qty: 1 }); }
     this.calculateTotal();
   }
 
   removeFromCart(index: number) {
-    if (this.cart[index].qty > 1) {
-      this.cart[index].qty--;
-    } else {
-      this.cart.splice(index, 1);
-    }
+    if (this.cart[index].qty > 1) { this.cart[index].qty--; }
+    else { this.cart.splice(index, 1); }
     this.calculateTotal();
   }
 
@@ -80,8 +69,25 @@ export class PosTerminalComponent implements OnInit {
     this.total = this.cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
   }
 
+  addNotification(message: string, type: string = 'order') {
+    const id = Date.now();
+    const newNotification = { id, message, time: new Date(), type };
+    this.notifications.unshift(newNotification);
+    this.unreadCount++;
+  }
+
+  closeNotification(id: number) {
+    this.notifications = this.notifications.filter(note => note.id !== id);
+    if (this.notifications.length === 0) {
+      this.unreadCount = 0;
+    }
+  }
+
   placeOrder() {
     if (this.cart.length > 0) {
+      const orderId = Math.floor(1000 + Math.random() * 9000);
+      this.addNotification(`New Order #${orderId} received (Total: Rs. ${this.total})`);
+
       this.isOrderSuccess = true;
 
       setTimeout(() => {
